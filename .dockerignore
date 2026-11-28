@@ -1,0 +1,16 @@
+**/__pycache__
+**/*.pyc
+.git
+output
+tests
+README.md
+.local
+.env*
+private
+data
+exports
+docs
+**/*.key
+**/*.pem
+**/*.sqlite3*
+.playwright-cli

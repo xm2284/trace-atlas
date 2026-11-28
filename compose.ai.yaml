@@ -1,0 +1,12 @@
+services:
+  panel:
+    environment:
+      PANEL_AI_BASE_URL: ${PANEL_AI_BASE_URL:?请配置兼容网关的 HTTPS 根地址}
+      PANEL_AI_MODEL: ${PANEL_AI_MODEL:-}
+      PANEL_AI_KEY_FILE: /run/secrets/atlas_ai_key
+    secrets:
+      - atlas_ai_key
+secrets:
+  atlas_ai_key:
+    file: ${PANEL_AI_KEY_PATH:?请指定包含密钥的本机文件绝对路径}
+

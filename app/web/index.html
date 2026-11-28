@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#131716">
+<link rel="icon" href="/icon.png" type="image/png"><link rel="stylesheet" href="/app.css">
+<title>迹查 · 实时监控</title><script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>迹查<small>Footprint</small></span></div>
+  <nav aria-label="工作台导航">
+    <button id="nav-monitor" class="nav-item active"><span class="icon monitor" aria-hidden="true"></span>实时监控</button>
+    <button id="nav-history" class="nav-item"><span class="icon clock" aria-hidden="true"></span>任务历史</button>
+  </nav>
+  <section class="side-engines"><h2>查询引擎</h2><div id="agents"></div></section>
+  <div class="sidebar-foot"><span class="host-icon" aria-hidden="true">▤</span><div>本机服务<small>127.0.0.1</small></div></div>
+</aside>
+<main>
+  <header class="page-head"><div><div class="eyebrow"><span class="head-dash"></span>本地工作台</div><h1 id="page-title">实时监控</h1></div>
+    <div class="header-tools"><span id="connection" class="chip"><i></i>连接中</span><button class="primary" id="new-job"><b aria-hidden="true">＋</b> 新建查询</button></div>
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <div id="monitor">
+    <section class="overview" aria-label="当前任务概览">
+      <div class="overview-head"><div class="target-info"><div class="caption">当前任务 <span id="task-state" class="tag"></span></div><h2 id="target">尚未开始查询</h2><div id="target-meta" class="quiet">使用自己的网名或公开主页创建任务。</div></div>
+        <div class="overview-actions"><label id="export-wrap" hidden><span class="sr-only">导出结果</span><select id="export"><option value="">导出结果</option><option value="json">下载 JSON</option><option value="csv">下载 CSV</option></select></label>
+        <button id="stop-job" class="danger" hidden>停止任务</button></div>
+      </div>
+      <div id="seed-note" class="seed-note" hidden></div>
+      <div class="metrics">
+        <div><span>站点回报数</span><strong id="m-done">0</strong><small id="m-total">计划数量待加载</small></div>
+        <div><span><i class="dot found"></i> 命中记录</span><strong id="m-found">0</strong><small id="m-maybe">0 条疑似</small></div>
+        <div><span><i class="dot error"></i> 访问异常</span><strong id="m-error">0</strong><small id="m-miss">0 条未找到</small></div>
+        <div class="throughput"><span>最近一分钟</span><strong id="m-rate">0</strong><small>条站点结果 / 分钟</small><div id="activity" class="activity" title="近五分钟，每格十秒" aria-hidden="true"></div></div>
+      </div>
+    </section>
+    <section class="engine-section"><div class="section-heading"><h2>引擎进度</h2><span id="refresh-time" class="quiet"></span></div><div id="cards" class="cards"></div></section>
+    <section class="feed"><div class="feed-heading"><div><h2>站点记录</h2><div class="quiet" id="feed-caption">每条记录保留工具的判定和依据。</div></div>
+        <button id="freeze" class="ghost small" aria-pressed="false" title="暂停更新列表，任务继续运行">Ⅱ&nbsp; 暂停滚动</button></div>
+      <div class="filters"><div class="filter-group"><label class="search"><span class="glass" aria-hidden="true"></span><input id="site-query" type="search" placeholder="搜索站点" aria-label="搜索站点" maxlength="100"></label>
+        <select id="engine-filter" aria-label="按工具筛选"><option value="">全部工具</option><option value="sherlock">Sherlock</option><option value="aliens">Aliens Eye</option><option value="maigret">Maigret</option></select>
+        <select id="status-filter" aria-label="按结果筛选"><option value="">全部结果</option><option value="found">命中主页</option><option value="maybe">疑似匹配</option><option value="miss">未找到</option><option value="error">访问异常</option><option value="skip">已跳过</option><option value="clue">关联线索</option><option value="note">阶段记录</option><option value="dispatch">已派发</option><option value="start">开始处理</option><option value="output">工具输出</option></select></div>
+        <span class="quiet" id="list-time">按时间倒序</span></div>
+      <div class="table-scroll"><table><thead><tr><th>时间</th><th>工具</th><th>站点 / 阶段</th><th>结果</th><th>耗时</th><th><span class="sr-only">详情</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div id="empty-events" class="empty"><span class="empty-symbol" aria-hidden="true">≡</span><strong>等待站点记录</strong><small>开始查询后，三个工具的结果会依次出现在这里。</small></div>
+      <footer class="paging"><span id="page-info"></span><div><button class="ghost small" id="newer" disabled>上一页</button><button class="ghost small" id="older" disabled>下一页</button></div></footer>
+    </section>
+  </div>
+  <section id="history" hidden><div class="section-heading"><h2>本机保存的查询</h2><button class="ghost small" id="refresh-history">刷新</button></div><div id="history-list"></div><button class="ghost small" id="history-more" hidden>加载更早的任务</button></section>
+</main>
+<dialog id="compose-dialog"><form id="compose">
+  <div class="dialog-head"><div><div class="eyebrow"><span class="head-dash"></span>查询工具</div><h2>新建查询</h2></div><button type="button" class="close" aria-label="关闭" data-close>×</button></div>
+  <label class="form-field">自己的网名或公开主页<input name="input" id="seed" placeholder="网名或 https:// 开头的个人主页" required maxlength="2000" spellcheck="false" autocomplete="off"></label>
+  <div class="form-field">并行工具<div class="engine-choices"><label><input type="checkbox" name="engines" value="sherlock" checked>Sherlock</label><label><input type="checkbox" name="engines" value="aliens" checked>Aliens Eye</label><label><input type="checkbox" name="engines" value="maigret" checked>Maigret</label></div></div>
+  <label class="form-field">查询范围<select name="scope" id="scope"><option value="all">全部可用公开站点</option><option value="common">常用社区（含国内站点）</option><option value="china">中文优先</option><option value="site">指定一个站点</option></select></label>
+  <label class="form-field" id="site-field" hidden>站点名称<input id="specific-site" name="site" placeholder="例如 GitHub、Gitee、V2EX" maxlength="100"></label>
+  <label class="follow" id="follow-field" hidden><input type="checkbox" id="follow" checked><span>跟进这个主页披露的关联网名<small>每个工具最多追加 3 个网名，其他主页的候选线索可以在记录中打开。</small></span></label>
+  <div id="form-error" class="form-error" role="alert"></div>
+  <div class="dialog-actions"><button type="button" class="ghost" data-close>取消</button><button type="submit" id="submit-job" class="primary">开始查询 <b aria-hidden="true">↗</b></button></div>
+</form></dialog>
+<dialog id="detail-dialog"><div class="dialog-head"><div><div class="eyebrow"><span class="head-dash"></span>站点记录</div><h2 id="detail-title">记录详情</h2></div><button class="close" aria-label="关闭" data-close>×</button></div><div id="detail-body"></div></dialog>
+<dialog id="cancel-dialog"><div class="dialog-head"><h2 id="cancel-title">停止查询</h2><button class="close" aria-label="关闭" data-close>×</button></div><p id="cancel-description"></p><div class="dialog-actions"><button class="ghost" data-close>继续查询</button><button id="confirm-stop" class="danger">停止查询</button></div></dialog>
+<noscript>请启用 JavaScript 查看实时进度。</noscript>
+</body></html>

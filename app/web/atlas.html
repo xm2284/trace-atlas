@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="icon" href="/icon.png">
+  <title>迹查 · 信号观测台</title>
+  <link rel="stylesheet" href="/atlas.css">
+  <link rel="stylesheet" href="/view.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbol-bank" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="2.25" transform="rotate(-32 20 20)"><ellipse cx="20" cy="20" rx="15.3" ry="7.6"/><ellipse cx="20" cy="20" rx="8.4" ry="14"/><path d="M8.5 28.5 31.5 11.5" opacity=".65"/></g><circle cx="20" cy="20" r="2.1" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8z" fill="currentColor"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 5v5h5M4.7 10a7.7 7.7 0 1 1 .5 6.3"/></symbol>
+      <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M15.5 8.5v5c0 3.2 5.8 2.6 5.1-3.2a8.8 8.8 0 1 0-4.6 9.4"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 20h6m-3-3v3m-5-9 2 2-2 2m5 0h3"/></symbol>
+      <symbol id="i-field" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-drag" viewBox="0 0 24 24"><path d="M8 7a8 8 0 1 1-2 2M3 5l5 2-2 5"/><ellipse cx="13" cy="13" rx="3" ry="7" transform="rotate(-30 13 13)"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.3"/><path d="m15 15 5 5"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h18M6 12h12m-9 5h6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 5 10-11"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 12h5l2.5-6 4 12 3-7H22"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="i-sherlock" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><circle cx="11" cy="11" r="2.8"/><path d="m16 16 4.6 4.6M11 2v2m-9 7h2"/></symbol>
+      <symbol id="i-aliens" viewBox="0 0 24 24"><path d="M2.1 12s3.8-6.2 9.9-6.2S21.9 12 21.9 12s-3.8 6.2-9.9 6.2S2.1 12 2.1 12Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+      <symbol id="i-maigret" viewBox="0 0 24 24"><path d="m3 8.2 9-5 9 5-9 5zM3 12.6l9 5 9-5M3 16.8l9 5 9-5"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#overview">跳至观测总览</a>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <a href="#overview" class="brand" aria-label="迹查，返回观测总览">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span class="brand-zh">迹查</span><span class="brand-en" lang="en">Trace Atlas</span>
+      </a>
+      <nav aria-label="页面导航" class="navigation">
+        <a href="#overview" id="nav-overview" aria-current="location">观测总览</a>
+        <a href="#receipts" id="nav-receipts">完整日志</a>
+        <a href="#report" id="nav-report">个人档案</a>
+      </nav>
+      <button class="session-button" id="about" title="查看本机服务与导出"><svg class="ico"><use href="#i-screen"/></svg>Docker 本机</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="overview" aria-labelledby="page-heading">
+      <div class="page-head">
+        <div>
+          <h1 id="page-heading">信号观测台<span class="editorial-dot" aria-hidden="true"></span></h1>
+          <div class="session-meta" id="metadata">正在读取本机任务</div>
+          <div class="discovery-shortcuts" id="discovery-shortcuts" aria-label="本次任务的个人足迹入口"></div>
+        </div>
+        <div class="transport">
+          <button class="btn secondary" id="restart"><svg class="ico"><use href="#i-history"/></svg>任务历史</button>
+          <button class="btn primary" id="toggle-play"><svg class="ico"><use id="play-icon" href="#i-forward"/></svg><span id="play-label">新建查询</span></button>
+        </div>
+      </div>
+      <div class="instrument-deck">
+        <article class="field" id="field" aria-labelledby="field-title">
+          <div class="view-grid" aria-hidden="true"></div>
+          <div class="field-head">
+            <div class="field-heading"><h2 id="field-title"><svg class="ico"><use href="#i-field"/></svg><span id="field-name">联合信号场</span></h2><span class="field-key"><i aria-hidden="true"></i>亮段为已回报进度</span></div>
+            <span class="run-state" id="run-state"><i></i><span>读取中</span></span>
+          </div>
+          <div class="art">
+            <canvas id="orb" tabindex="0" role="group" aria-label="交互轨道图，橙色 Sherlock、青色 Aliens Eye、紫色 Maigret。拖动或按方向键旋转，Home 键复位。点击轨道或按回车可切换引擎。"></canvas>
+            <span class="drag-hint" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg>拖动旋转</span>
+          </div>
+          <div class="readout">
+            <div id="progress-label" class="readout-label"><i></i>总进度</div>
+            <div class="fraction"><strong id="percentage">0.0</strong><span>%</span></div>
+            <div class="returned"><span class="mono" id="report-count">0 / 0</span><span>站点回报</span></div>
+            <div class="field-stats" id="field-stats" aria-label="按判定查看回执"></div>
+          </div>
+          <div class="time-strip telemetry"><span class="time-label"><svg class="ico"><use href="#i-signal"/></svg>近五分钟</span><div id="density" aria-label="每十秒回执数"></div><b class="mono" id="rate">0</b><span>回执 / 分钟</span></div>
+        </article>
+        <section class="engines-panel" aria-labelledby="engines-title">
+          <div class="panel-head"><h2 id="engines-title">引擎进度</h2><span class="parallel-count" id="parallel-count"><span class="channel-lines" aria-hidden="true"><i></i><i></i><i></i></span>3 路并行</span><button id="clear-engine" class="clear-engine" hidden>查看全部 <svg class="ico"><use href="#i-x"/></svg></button></div>
+          <div id="engine-list" class="engine-list"></div>
+        </section>
+      </div>
+    </section>
+    <section class="live-lanes" aria-label="当前并行站点" id="lanes"></section>
+    <section id="receipts" class="receipts" aria-labelledby="records-title">
+      <div class="receipt-head">
+        <div class="receipt-title"><h2 id="records-title">完整日志</h2><span class="receipt-count mono" id="receipt-count">0</span></div>
+        <div class="receipt-tools">
+          <label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="search" type="search" aria-label="搜索站点、网名或日志摘要" placeholder="站点、网名或摘要" autocomplete="off" spellcheck="false"></label>
+          <label class="select-engine"><svg class="ico"><use href="#i-filter"/></svg><select id="engine-filter" aria-label="按引擎筛选"><option value="">全部引擎</option><option value="sherlock">Sherlock</option><option value="aliens">Aliens Eye</option><option value="maigret">Maigret</option></select><svg class="ico chevron"><use href="#i-chevron"/></svg></label>
+        </div>
+      </div>
+      <div class="receipt-controls"><div id="status-filters" class="status-filters" role="group" aria-label="按回执判定筛选"></div><button class="sync" id="freeze" aria-pressed="false"><i></i><span>自动更新</span></button></div>
+      <div class="table-wrap">
+        <table aria-label="完整日志，从新到旧排列">
+          <thead><tr><th scope="col" class="col-site">站点</th><th scope="col" class="col-engine">查询引擎</th><th scope="col" class="col-state">事件</th><th scope="col" class="col-latency">耗时</th><th scope="col" class="col-time">记录时间</th><th scope="col" class="col-open"><span class="sr-only">回执详情</span></th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+        <div id="empty" class="empty" hidden><svg class="ico"><use href="#i-search"/></svg><strong id="empty-title">暂无回执</strong><span id="empty-copy"></span><button id="reset-filters" class="text-btn" hidden>清除筛选</button></div>
+      </div>
+      <div class="pagination"><span id="range-caption"></span><div><button id="prev-page" aria-label="上一页"><svg class="ico"><use href="#i-left"/></svg></button><span class="mono" id="page-number">1 / 1</span><button id="next-page" aria-label="下一页"><svg class="ico"><use href="#i-right"/></svg></button></div></div>
+    </section>
+    <section id="report" aria-labelledby="report-title">
+      <div class="dossier-head"><div><p class="small-line"><span class="archive-mark"></span>个人公开足迹</p><h2 id="report-title">我的足迹档案<span>.</span></h2></div><div class="archive-actions"><button class="btn secondary" id="enrich">刷新公开来源</button><button class="btn secondary" id="add-source">补充证据</button><a class="btn primary" id="download-report" download="个人公开足迹.md">导出报告</a></div></div>
+      <div id="profile-counts" class="profile-counts"></div>
+      <div class="report-nav" role="group" aria-label="档案视图"><button data-view="profile">画像摘要</button><button data-view="contacts">注册线索</button><button data-view="map">思维导图</button><button data-view="graph">关系图谱</button><button data-view="timeline">足迹时间线</button><button data-view="accounts">账号复核</button></div>
+      <div id="report-content" aria-label="档案内容"><p class="muted">正在整理公开来源…</p></div>
+    </section>
+  </main>
+  <footer class="foot wrap"><span><svg class="foot-mark" aria-hidden="true"><use href="#i-mark"/></svg>迹查<span lang="en">Trace Atlas</span></span><span>个人足迹自查 <i></i> 公开来源可追溯</span></footer>
+  <dialog id="inspector" aria-labelledby="dialog-title">
+    <div class="dialog-head"><span id="dialog-kicker"></span><button class="icon-btn" id="close-dialog" aria-label="关闭详情"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <noscript><p class="no-js">请启用 JavaScript 以查看查询日志与个人档案。</p></noscript>
+  <div id="notice" role="status" hidden></div>
+  <script src="/atlas.js"></script>
+  <script src="/field.js"></script>
+  <script src="/personal.js"></script>
+  <script src="/report.js"></script>
+</body>
+</html>

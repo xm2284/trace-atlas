@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.local/
+private/
+output/
+data/
+exports/
+*.sqlite3*
+*.key
+*.pem
+.playwright-cli/
+
